@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Attendance System - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #4e54c8, #8f94fb);
+      color: white;
+      padding: 5rem 0;
+      margin-bottom: 2rem;
+      border-radius: 0 0 20px 20px;
+    }
+    .feature-card {
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+      height: 100%;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 1.5rem 0;
+      margin-top: 3rem;
+    }
+    
+    /* Carousel styles */
+    .carousel-item {
+      height: 500px;
+      overflow: hidden;
+    }
+    .carousel-item img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+    .carousel-caption {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 15px;
+      padding: 20px;
+    }
+    
+    /* Image cards section */
+    .image-cards-section {
+      padding: 4rem 0;
+      background-color: #f0f2f5;
+    }
+    .image-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      height: 100%;
+    }
+    .image-card:hover {
+      transform: translateY(-8px);
+    }
+    .image-card img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .image-card-body {
+      padding: 1.5rem;
+    }
+     footer {
+      background: linear-gradient(90deg, #2c3e50, #4ca1af);
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 20px;
+    }
+    .footer-section h5 {
+      border-bottom: 2px solid #fff;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2c3e50;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: #4ca1af;
+      transform: translateY(-5px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .student-form {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+    .form-animation {
+      animation: fadeIn 0.8s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-clipboard-check me-2"></i>SLA Academy Attendance
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="student.html" target="_blank"><i class="fas fa-user-graduate me-1"></i> Student</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="admin.html" target="_blank"><i class="fas fa-lock me-1"></i> Admin</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold">SLA Academy Attendance</h1>
+      <p class="lead">Communication and Attendance Simplified</p>
+      <div class="mt-4">
+        <a href="student.html" target="_blank" class="btn btn-light btn-lg me-2"><i class="fas fa-pen me-1"></i> Mark Attendance</a>
+        <a href="admin.html" target="_blank" class="btn btn-outline-light btn-lg"><i class="fas fa-chart-bar me-1"></i> Admin Panel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Carousel Section -->
+  <section class="container mb-5">
+    <h2 class="text-center mb-4">Our Academy in Action</h2>
+    <div id="academyCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#academyCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#academyCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#academyCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#academyCarousel" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#academyCarousel" data-bs-slide-to="4"></button>
+      </div>
+      <div class="carousel-inner rounded-3">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=2070" class="d-block w-100" alt="Students learning in classroom">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Interactive Learning Environment</h5>
+            <p>Our classrooms are designed for collaborative and engaging learning experiences.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=2070" class="d-block w-100" alt="Modern computer lab">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>State-of-the-Art Facilities</h5>
+            <p>Equipped with the latest technology to enhance the learning experience.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=2071" class="d-block w-100" alt="Group of students collaborating">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Collaborative Projects</h5>
+            <p>Students work together on real-world projects to develop practical skills.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=2070" class="d-block w-100" alt="Teacher assisting student">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Expert Guidance</h5>
+            <p>Our instructors provide personalized attention to each student.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1522661067900-ab829854a57f?auto=format&fit=crop&q=80&w=2070" class="d-block w-100" alt="Graduation ceremony">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Celebrating Success</h5>
+            <p>We take pride in our students' achievements and milestones.</p>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#academyCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#academyCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="container mb-5">
+    <h2 class="text-center mb-4">How It Works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card feature-card">
+          <div class="card-body text-center p-4">
+            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+              <i class="fas fa-map-marker-alt fa-2x text-white"></i>
+            </div>
+            <h4 class="card-title">Location Verification</h4>
+            <p class="card-text">The system verifies that students are within the designated area before allowing attendance submission.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card">
+          <div class="card-body text-center p-4">
+            <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+              <i class="fas fa-clock fa-2x text-white"></i>
+            </div>
+            <h4 class="card-title">Time Restrictions</h4>
+            <p class="card-text">Admins can set specific time windows during which attendance can be marked.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card">
+          <div class="card-body text-center p-4">
+            <div class="bg-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+              <i class="fas fa-chart-bar fa-2x text-white"></i>
+            </div>
+            <h4 class="card-title">Admin Controls</h4>
+            <p class="card-text">Comprehensive admin panel for managing locations, time windows, and viewing reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Cards Section -->
+  <section class="image-cards-section">
+    <div class="container">
+      <h2 class="text-center mb-5">Key Features of Our System</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=2069" alt="QR code scanning" class="img-fluid">
+            <div class="image-card-body">
+              <h4>QR Code Attendance</h4>
+              <p>Quick and secure attendance marking through unique QR codes for each session.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=2070" alt="Real-time analytics" class="img-fluid">
+            <div class="image-card-body">
+              <h4>Real-time Analytics</h4>
+              <p>Monitor attendance patterns and trends with our comprehensive dashboard.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=2070" alt="Mobile accessibility" class="img-fluid">
+            <div class="image-card-body">
+              <h4>Mobile Accessibility</h4>
+              <p>Mark attendance from any device with our responsive design interface.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=2070" alt="Export reports" class="img-fluid">
+            <div class="image-card-body">
+              <h4>Export Reports</h4>
+              <p>Generate and export detailed attendance reports in multiple formats.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1563014959-7aaa83350992?auto=format&fit=crop&q=80&w=2070" alt="Notification system" class="img-fluid">
+            <div class="image-card-body">
+              <h4>Smart Notifications</h4>
+              <p>Automatic reminders and notifications for attendance marking.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=2070" alt="Secure system" class="img-fluid">
+            <div class="image-card-body">
+              <h4>Secure & Reliable</h4>
+              <p>Enterprise-grade security to protect your attendance data and privacy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h5>Contact Information</h5>
+          <p><i class="fas fa-map-marker-alt me-2"></i> 123 Education Street, Learning City</p>
+          <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+          <p><i class="fas fa-envelope me-2"></i> info@smartattendance.edu</p>
+        </div>
+        <div class="footer-section">
+          <h5>Quick Links</h5>
+          <p><a href="index.html" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="student.html" class="text-white text-decoration-none">Student Portal</a></p>
+          <p><a href="admin.html" class="text-white text-decoration-none">Admin Panel</a></p>
+        </div>
+        <div class="footer-section">
+          <h5>About Us</h5>
+          <p>Smart Attendance System provides innovative solutions for educational institutions to manage student attendance efficiently using modern technology.</p>
+        </div>
+      </div>
+      <div class="text-center pt-3 border-top border-light">
+        <p>&copy; 2025 Smart Attendance System. All rights reserved.</p>
+        <div class="mt-2">
+          <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance - SLA Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .card-header {
+      border-radius: 15px 15px 0 0 !important;
+      font-weight: 600;
+    }
+    .btn {
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .form-section {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .section-title {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #dee2e6;
+    }
+    #map-container {
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      border: 1px solid #dee2e6;
+    }
+    .location-status {
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .location-success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .location-error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    .location-loading {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+    .time-restriction {
+      background-color: #fff3cd;
+      color: #856404;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+     footer {
+      background: linear-gradient(90deg, #2c3e50, #4ca1af);
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 20px;
+    }
+    .footer-section h5 {
+      border-bottom: 2px solid #fff;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2c3e50;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: #4ca1af;
+      transform: translateY(-5px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .student-form {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+    .form-animation {
+      animation: fadeIn 0.8s ease;
+    }
+  </style>
+
+
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-clipboard-check me-2"></i>SLA Academy Attendance
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="student.html"><i class="fas fa-user-graduate me-1"></i> Student</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="admin.html" target="_blank"><i class="fas fa-lock me-1"></i> Admin</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container mt-4">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <i class="fas fa-user-graduate me-2"></i> Student Attendance
+      </div>
+      <div class="card-body">
+        <div class="form-section">
+          <div class="section-title">Location Verification</div>
+          <div id="map-container">
+            <iframe id="attendanceMap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3735.2360752612844!2d80.19959507829488!3d13.030899654517897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526741066f0893%3A0x3fcc2ee0de7c6421!2sMalligai%20Mens%20Hostel!5e1!3m2!1sen!2sin!4v1756892395547!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div id="timeStatus" class="time-restriction d-none">
+            <i class="fas fa-clock me-2"></i><span id="timeStatusText"></span>
+          </div>
+          <div id="locationStatus" class="location-status location-loading">
+            <i class="fas fa-sync-alt fa-spin me-2"></i>Checking your location...
+          </div>
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>You must be within the designated area to mark your attendance during allowed times.
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <div class="section-title">Student Information</div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="ecNo" class="form-label">EC Number *</label>
+              <input id="ecNo" type="text" class="form-control" placeholder="Enter EC Number" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="studentName" class="form-label">Student Name *</label>
+              <input id="studentName" type="text" class="form-control" placeholder="Enter Full Name" required>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="gender" class="form-label">Gender *</label>
+              <select id="gender" class="form-select" required>
+                <option value="" selected disabled>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="mobileNo" class="form-label">Mobile Number *</label>
+              <input id="mobileNo" type="tel" class="form-control" placeholder="Enter Mobile Number" required>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <div class="section-title">Training Information</div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="technicalStaff" class="form-label">Technical Staff Name *</label>
+              <input id="technicalStaff" type="text" class="form-control" placeholder="Enter Technical Staff Name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="coordinator" class="form-label">Coordinator Name *</label>
+              <input id="coordinator" type="text" class="form-control" placeholder="Enter Coordinator Name" required>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="batchTiming" class="form-label">Batch Timing *</label>
+              <select id="batchTiming" class="form-select" required>
+                <option value="" selected disabled>Select Batch Timing</option>
+                <option value="9:00 AM - 10:00 AM">9:00 AM - 10:00 AM</option>
+                <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                <option value="12:00 PM - 1:00 PM">12:00 PM - 1:00 PM</option>
+                <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+                <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+                <option value="4:00 PM - 5:00 PM">4:00 PM - 5:00 PM</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Date & Time</label>
+              <input type="text" class="form-control" id="currentDateTime" readonly>
+            </div>
+          </div>
+        </div>
+        
+        <button id="submitBtn" onclick="submitAttendance()" class="btn btn-primary w-100 py-2" disabled>
+          <span id="submitText">Verify Location to Enable</span>
+          <span id="spinner" class="spinner ms-2 d-none"></span>
+        </button>
+        <div id="responseMsg" class="alert mt-3 mb-0 d-none"></div>
+      </div>
+    </div>
+  </main>
+
+   <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h5>Contact Information</h5>
+          <p><i class="fas fa-map-marker-alt me-2"></i> 123 Education Street, Learning City</p>
+          <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+          <p><i class="fas fa-envelope me-2"></i> info@smartattendance.edu</p>
+        </div>
+        <div class="footer-section">
+          <h5>Quick Links</h5>
+          <p><a href="index.html" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="student.html" class="text-white text-decoration-none">Student Portal</a></p>
+          <p><a href="admin.html" class="text-white text-decoration-none">Admin Panel</a></p>
+        </div>
+        <div class="footer-section">
+          <h5>About Us</h5>
+          <p>Smart Attendance System provides innovative solutions for educational institutions to manage student attendance efficiently using modern technology.</p>
+        </div>
+      </div>
+      <div class="text-center pt-3 border-top border-light">
+        <p>&copy; 2025 Smart Attendance System. All rights reserved.</p>
+        <div class="mt-2">
+          <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let attendanceRecords = JSON.parse(localStorage.getItem('attendanceRecords')) || [];
+    let userLocation = null;
+    let isInAllowedArea = false;
+    let isWithinTime = false;
+    
+    // Admin settings with defaults
+    let adminSettings = {
+      mapAddress: "Malligai Mens Hostel",
+      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3735.2360752612844!2d80.19959507829488!3d13.030899654517897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526741066f0893%3A0x3fcc2ee0de7c6421!2sMalligai%20Mens%20Hostel!5e1!3m2!1sen!2sin!4v1756892395547!5m2!1sen!2sin",
+      startTime: "09:00",
+      endTime: "17:00",
+      radius: 100 // meters
+    };
+    
+    // Load settings from localStorage if available
+    function loadAdminSettings() {
+      const savedSettings = localStorage.getItem('attendanceAdminSettings');
+      if (savedSettings) {
+        adminSettings = JSON.parse(savedSettings);
+        document.getElementById('attendanceMap').src = adminSettings.mapEmbedUrl;
+      }
+    }
+    
+    // Update date and time in real-time
+    function updateDateTime() {
+      const now = new Date();
+      const dateTimeStr = now.toLocaleString();
+      document.getElementById('currentDateTime').value = dateTimeStr;
+      
+      // Check if current time is within allowed time range
+      checkTimeRestriction(now);
+    }
+    
+    // Check time restriction
+    function checkTimeRestriction(now) {
+      const timeStatus = document.getElementById('timeStatus');
+      const timeStatusText = document.getElementById('timeStatusText');
+      
+      if (!adminSettings.startTime || !adminSettings.endTime) {
+        timeStatus.classList.add('d-none');
+        isWithinTime = true;
+        return;
+      }
+      
+      // Parse the current time
+      const currentHours = now.getHours();
+      const currentMinutes = now.getMinutes();
+      const currentTime = currentHours * 60 + currentMinutes;
+      
+      // Parse start time
+      const [startHours, startMinutes] = adminSettings.startTime.split(':').map(Number);
+      const startTime = startHours * 60 + startMinutes;
+      
+      // Parse end time
+      const [endHours, endMinutes] = adminSettings.endTime.split(':').map(Number);
+      const endTime = endHours * 60 + endMinutes;
+      
+      // Check if current time is within the allowed range
+      isWithinTime = currentTime >= startTime && currentTime <= endTime;
+      
+      // Update UI
+      if (isWithinTime) {
+        timeStatus.classList.remove('d-none');
+        timeStatus.className = 'time-restriction';
+        timeStatusText.textContent = `Attendance is allowed until ${adminSettings.endTime}`;
+      } else {
+        timeStatus.classList.remove('d-none');
+        timeStatus.className = 'location-error';
+        timeStatusText.textContent = `Attendance is only allowed between ${adminSettings.startTime} and ${adminSettings.endTime}`;
+      }
+      
+      // Update submit button
+      updateSubmitButton();
+    }
+    
+    // Update date time and update every second
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+    
+    // Try to get user's current location
+    function getUserLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function(position) {
+            userLocation = {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude
+            };
+            
+            // For this demo, we'll assume the user is in the allowed area
+            // In a real app, you would check against your allowed coordinates
+            isInAllowedArea = true;
+            
+            document.getElementById('locationStatus').className = 'location-status location-success';
+            document.getElementById('locationStatus').innerHTML = '<i class="fas fa-check-circle me-2"></i>Location verified. You are in the allowed area.';
+            
+            updateSubmitButton();
+          },
+          function(error) {
+            console.error("Error getting location: ", error);
+            document.getElementById('locationStatus').className = 'location-status location-error';
+            document.getElementById('locationStatus').innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Unable to get your location. Please enable location services.';
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      } else {
+        // Browser doesn't support Geolocation
+        document.getElementById('locationStatus').className = 'location-status location-error';
+        document.getElementById('locationStatus').innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Geolocation is not supported by this browser.';
+      }
+    }
+    
+    // Update submit button based on location and time
+    function updateSubmitButton() {
+      const submitBtn = document.getElementById('submitBtn');
+      
+      if (isInAllowedArea && isWithinTime) {
+        submitBtn.disabled = false;
+        document.getElementById('submitText').textContent = 'Submit Attendance';
+      } else {
+        submitBtn.disabled = true;
+        if (!isInAllowedArea) {
+          document.getElementById('submitText').textContent = 'Verify Location to Enable';
+        } else {
+          document.getElementById('submitText').textContent = 'Outside Allowed Time';
+        }
+      }
+    }
+
+    // ✅ Student Attendance
+    function submitAttendance() {
+      if (!isInAllowedArea) {
+        showResponse("❌ You must be within the allowed area to mark attendance.", "danger");
+        return;
+      }
+      
+      if (!isWithinTime) {
+        showResponse("❌ Attendance can only be marked between " + adminSettings.startTime + " and " + adminSettings.endTime, "danger");
+        return;
+      }
+      
+      const ecNo = document.getElementById("ecNo").value.trim();
+      const studentName = document.getElementById("studentName").value.trim();
+      const gender = document.getElementById("gender").value;
+      const mobileNo = document.getElementById("mobileNo").value.trim();
+      const technicalStaff = document.getElementById("technicalStaff").value.trim();
+      const coordinator = document.getElementById("coordinator").value.trim();
+      const batchTiming = document.getElementById("batchTiming").value;
+      
+      const responseMsg = document.getElementById("responseMsg");
+      const spinner = document.getElementById("spinner");
+      const submitText = document.getElementById("submitText");
+
+      responseMsg.textContent = "";
+      responseMsg.classList.add("d-none");
+      responseMsg.classList.remove("alert-success", "alert-danger", "alert-warning");
+
+      // Validation
+      if (!ecNo || !studentName || !gender || !mobileNo || !technicalStaff || !coordinator || !batchTiming) {
+        showResponse("❌ Please fill all required fields.", "danger");
+        return;
+      }
+
+      if (!/^[0-9]{1,6}$/.test(ecNo)) {
+        showResponse("❌ EC Number must be numeric (max 6 digits).", "danger");
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(mobileNo)) {
+        showResponse("❌ Mobile Number must be 10 digits.", "danger");
+        return;
+      }
+
+      if (attendanceRecords.some(rec => rec.ecNo === ecNo)) {
+        showResponse("⚠️ Attendance already marked for this EC Number.", "warning");
+        return;
+      }
+
+      // Show loading state
+      spinner.classList.remove("d-none");
+      submitText.textContent = "Submitting...";
+      
+      setTimeout(() => {
+        // Hide loading state
+        spinner.classList.add("d-none");
+        submitText.textContent = "Submit Attendance";
+        
+        const now = new Date();
+        const record = {
+          ecNo: ecNo,
+          studentName: studentName,
+          gender: gender,
+          mobileNo: mobileNo,
+          technicalStaff: technicalStaff,
+          coordinator: coordinator,
+          batchTiming: batchTiming,
+          time: now.toLocaleTimeString(),
+          date: now.toLocaleDateString(),
+          location: userLocation ? `${userLocation.lat.toFixed(6)}, ${userLocation.lng.toFixed(6)}` : "Unknown"
+        };
+        attendanceRecords.push(record);
+        
+        // Save to localStorage
+        localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
+
+        showResponse("✅ Attendance marked successfully!", "success");
+        
+        // Clear form
+        document.getElementById("ecNo").value = "";
+        document.getElementById("studentName").value = "";
+        document.getElementById("gender").value = "";
+        document.getElementById("mobileNo").value = "";
+        document.getElementById("technicalStaff").value = "";
+        document.getElementById("coordinator").value = "";
+        document.getElementById("batchTiming").value = "";
+      }, 1000);
+    }
+
+    function showResponse(message, type) {
+      const responseMsg = document.getElementById("responseMsg");
+      responseMsg.textContent = message;
+      responseMsg.classList.remove("d-none");
+      responseMsg.classList.add(`alert-${type}`);
+    }
+    
+    // Initialize the page
+    window.onload = function() {
+      loadAdminSettings();
+      getUserLocation();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLA Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      background: linear-gradient(90deg, #2c3e50, #4ca1af) !important;
+      transition: all 0.3s ease;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      transition: transform 0.3s ease;
+    }
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #fff;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .card-header {
+      border-radius: 15px 15px 0 0 !important;
+      font-weight: 600;
+      background: linear-gradient(90deg, #2c3e50, #4ca1af);
+    }
+    .btn {
+      border-radius: 10px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .admin-controls {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border-left: 4px solid #dc3545;
+    }
+    .form-section {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .section-title {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #dee2e6;
+    }
+    #map-container {
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      border: 1px solid #dee2e6;
+    }
+    .map-preview {
+      height: 200px;
+      margin-top: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: none;
+    }
+    .delete-confirm {
+      display: none;
+      background-color: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      animation: fadeIn 0.5s ease;
+    }
+    .action-buttons {
+      white-space: nowrap;
+    }
+    .banner {
+      background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center;
+      background-size: cover;
+      height: 300px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(44, 62, 80, 0.8), rgba(76, 161, 175, 0.8));
+    }
+    .banner-content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+    }
+    .banner-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease;
+    }
+    .banner-content p {
+      font-size: 1.2rem;
+      animation: fadeInUp 1s ease;
+    }
+    footer {
+      background: linear-gradient(90deg, #2c3e50, #4ca1af);
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 20px;
+    }
+    .footer-section h5 {
+      border-bottom: 2px solid #fff;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2c3e50;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: #4ca1af;
+      transform: translateY(-5px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .student-form {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+    .form-animation {
+      animation: fadeIn 0.8s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-clipboard-check me-2"></i>SLA Academy Attendance
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="student.html" target="_blank"><i class="fas fa-user-graduate me-1"></i> Student</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="admin.html"><i class="fas fa-lock me-1"></i> Admin</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <div class="container mt-4">
+    <div class="banner">
+      <div class="banner-content">
+        <h1>SLA Academy Attendance</h1>
+        <p>Communication class Atte and Student Tracking</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Student CRUD Form -->
+    <div class="student-form form-animation">
+      <h3 class="text-center mb-4"><i class="fas fa-user-graduate me-2"></i>Student Management</h3>
+      <form id="studentForm">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="ecNumber" class="form-label">EC Number *</label>
+            <input type="text" class="form-control" id="ecNumber" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="studentName" class="form-label">Student Name *</label>
+            <input type="text" class="form-control" id="studentName" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="gender" class="form-label">Gender *</label>
+            <select class="form-select" id="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="mobileNo" class="form-label">Mobile Number *</label>
+            <input type="tel" class="form-control" id="mobileNo" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="technicalStaff" class="form-label">Technical Staff</label>
+            <input type="text" class="form-control" id="technicalStaff">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="coordinator" class="form-label">Coordinator</label>
+            <input type="text" class="form-control" id="coordinator">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="batchTiming" class="form-label">Batch Timing *</label>
+            <select class="form-select" id="batchTiming" required>
+              <option value="">Select Batch Timing</option>
+              <option value="9:00 AM - 10:00 AM">9:00 AM - 10:00 AM</option>
+              <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+              <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+              <option value="12:00 PM - 1:00 PM">12:00 PM - 1:00 PM</option>
+              <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+              <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+              <option value="4:00 PM - 5:00 PM">4:00 PM - 5:00 PM</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100 me-2">
+              <i class="fas fa-plus-circle me-1"></i>Add Student
+            </button>
+            <button type="button" onclick="clearForm()" class="btn btn-secondary">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Login Section -->
+    <div class="card mb-4" id="loginSection">
+      <div class="card-header bg-success text-white">
+        <i class="fas fa-lock me-2"></i> Admin Login
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label for="adminUsername" class="form-label">Username</label>
+          <input id="adminUsername" type="text" class="form-control" placeholder="Admin username">
+        </div>
+        <div class="mb-3">
+          <label for="adminPassword" class="form-label">Password</label>
+          <input id="adminPassword" type="password" class="form-control" placeholder="Admin password">
+        </div>
+        <button onclick="adminLogin()" class="btn btn-success w-100">Login</button>
+      </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="card mb-4 d-none" id="adminSection">
+      <div class="card-header bg-dark text-white">
+        <i class="fas fa-chart-bar me-2"></i> Attendance Records & Settings
+      </div>
+      <div class="card-body">
+        <div class="admin-controls">
+          <h5><i class="fas fa-cog me-2"></i>Admin Controls</h5>
+          <div class="row mt-3">
+            <div class="col-md-6 mb-3">
+              <label for="mapAddress" class="form-label">Map Location Address</label>
+              <input type="text" id="mapAddress" class="form-control" placeholder="Enter location address" oninput="updateMapPreview()">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="mapEmbedUrl" class="form-label">Map Embed URL</label>
+              <input type="text" id="mapEmbedUrl" class="form-control" placeholder="Enter Google Maps embed URL" oninput="updateMapPreview()">
+              <div class="map-preview" id="mapPreview">
+                <iframe id="previewIframe" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+              </div>
+              <div class="form-text">Enter a valid Google Maps embed URL to preview</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="startTime" class="form-label">Attendance Start Time</label>
+              <input type="time" id="startTime" class="form-control">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="endTime" class="form-label">Attendance End Time</label>
+              <input type="time" id="endTime" class="form-control">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="radius" class="form-label">Allowed Radius (meters)</label>
+              <input type="number" id="radius" class="form-control" placeholder="e.g., 100">
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="section-title">Batch Timing Setup</div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="batchStart" class="form-label">Batch Start Time</label>
+                <input type="time" id="batchStart" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="batchEnd" class="form-label">Batch End Time</label>
+                <input type="time" id="batchEnd" class="form-control">
+              </div>
+            </div>
+            <button onclick="addBatchTiming()" class="btn btn-info w-100">Add Batch Timing</button>
+            <div class="mt-3">
+              <label class="form-label">Current Batch Timings</label>
+              <select id="batchTimingsList" class="form-select" multiple>
+                <option value="9:00 AM - 10:00 AM">9:00 AM - 10:00 AM</option>
+                <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                <option value="12:00 PM - 1:00 PM">12:00 PM - 1:00 PM</option>
+                <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+                <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+                <option value="4:00 PM - 5:00 PM">4:00 PM - 5:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="saveAdminSettings()" class="btn btn-danger w-100 mt-3">Save All Settings</button>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex mb-4">
+          <button onclick="exportToPDF()" class="btn btn-danger flex-fill">
+            <i class="fas fa-file-pdf me-2"></i>Export PDF
+          </button>
+          <button onclick="exportToExcel()" class="btn btn-success flex-fill">
+            <i class="fas fa-file-excel me-2"></i>Export Excel
+          </button>
+          <button onclick="showDeleteConfirmation()" class="btn btn-outline-dark flex-fill">
+            <i class="fas fa-trash me-2"></i>Delete All
+          </button>
+        </div>
+
+        <!-- Delete Confirmation Section -->
+        <div class="delete-confirm" id="deleteConfirmSection">
+          <h6 class="text-danger"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h6>
+          <p>To delete all attendance records, please enter your admin password:</p>
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <input type="password" id="deletePassword" class="form-control" placeholder="Admin password">
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex">
+                <button onclick="deleteAllData()" class="btn btn-danger me-2 flex-fill">Confirm Delete</button>
+                <button onclick="hideDeleteConfirmation()" class="btn btn-secondary flex-fill">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="attendanceTable" class="table table-striped table-hover">
+            <thead class="table-dark">
+              <tr>
+                <th>EC Number</th>
+                <th>Student Name</th>
+                <th>Gender</th>
+                <th>Mobile No</th>
+                <th>Technical Staff</th>
+                <th>Coordinator</th>
+                <th>Batch Timing</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h5>Contact Information</h5>
+          <p><i class="fas fa-map-marker-alt me-2"></i> 123 Education Street, Learning City</p>
+          <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+          <p><i class="fas fa-envelope me-2"></i> info@smartattendance.edu</p>
+        </div>
+        <div class="footer-section">
+          <h5>Quick Links</h5>
+          <p><a href="index.html" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="student.html" class="text-white text-decoration-none">Student Portal</a></p>
+          <p><a href="admin.html" class="text-white text-decoration-none">Admin Panel</a></p>
+        </div>
+        <div class="footer-section">
+          <h5>About Us</h5>
+          <p>Smart Attendance System provides innovative solutions for educational institutions to manage student attendance efficiently using modern technology.</p>
+        </div>
+      </div>
+      <div class="text-center pt-3 border-top border-light">
+        <p>&copy; 2025 Smart Attendance System. All rights reserved.</p>
+        <div class="mt-2">
+          <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+  <script>
+    let attendanceRecords = JSON.parse(localStorage.getItem('attendanceRecords')) || [];
+    let studentRecords = JSON.parse(localStorage.getItem('studentRecords')) || [];
+    let editingIndex = -1;
+    
+    // Admin settings with defaults
+    let adminSettings = {
+      mapAddress: "Malligai Mens Hostel",
+      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3735.2360752612844!2d80.19959507829488!3d13.030899654517897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526741066f0893%3A0x3fcc2ee0de7c6421!2sMalligai%20Mens%20Hostel!5e1!3m2!1sen!2sin!4v1756892395547!5m2!1sen!2sin",
+      startTime: "09:00",
+      endTime: "17:00",
+      radius: 100
+    };
+    
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadAdminSettings();
+      renderStudentTable();
+      setupBackToTop();
+    });
+    
+    // Back to top functionality
+    function setupBackToTop() {
+      const backToTopButton = document.querySelector('.back-to-top');
+      
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTopButton.classList.add('show');
+        } else {
+          backToTopButton.classList.remove('show');
+        }
+      });
+      
+      backToTopButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    
+    // Student form handling
+    document.getElementById('studentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const student = {
+        ecNo: document.getElementById('ecNumber').value,
+        studentName: document.getElementById('studentName').value,
+        gender: document.getElementById('gender').value,
+        mobileNo: document.getElementById('mobileNo').value,
+        technicalStaff: document.getElementById('technicalStaff').value,
+        coordinator: document.getElementById('coordinator').value,
+        batchTiming: document.getElementById('batchTiming').value
+      };
+      
+      studentRecords.push(student);
+      localStorage.setItem('studentRecords', JSON.stringify(studentRecords));
+      
+      alert('Student added successfully!');
+      clearForm();
+      renderStudentTable();
+    });
+    
+    function clearForm() {
+      document.getElementById('studentForm').reset();
+    }
+    
+    function renderStudentTable() {
+      // This would render a separate student table if needed
+      console.log('Student records:', studentRecords);
+    }
+    
+    // Load settings from localStorage if available
+    function loadAdminSettings() {
+      const savedSettings = localStorage.getItem('attendanceAdminSettings');
+      if (savedSettings) {
+        adminSettings = JSON.parse(savedSettings);
+        document.getElementById('mapAddress').value = adminSettings.mapAddress;
+        document.getElementById('mapEmbedUrl').value = adminSettings.mapEmbedUrl;
+        document.getElementById('startTime').value = adminSettings.startTime;
+        document.getElementById('endTime').value = adminSettings.endTime;
+        document.getElementById('radius').value = adminSettings.radius;
+        
+        // Update map preview
+        updateMapPreview();
+      }
+    }
+    
+    // Update map preview based on URL input
+    function updateMapPreview() {
+      const mapUrl = document.getElementById('mapEmbedUrl').value;
+      const previewDiv = document.getElementById('mapPreview');
+      const iframe = document.getElementById('previewIframe');
+      
+      if (mapUrl && isValidMapUrl(mapUrl)) {
+        iframe.src = mapUrl;
+        previewDiv.style.display = 'block';
+      } else {
+        previewDiv.style.display = 'none';
+      }
+    }
+    
+    // Validate Google Maps embed URL
+    function isValidMapUrl(url) {
+      // Simple validation for Google Maps embed URL
+      return url.includes('google.com/maps/embed');
+    }
+    
+    // Save admin settings
+    function saveAdminSettings() {
+      const mapUrl = document.getElementById('mapEmbedUrl').value;
+      
+      if (mapUrl && !isValidMapUrl(mapUrl)) {
+        alert('Please enter a valid Google Maps embed URL');
+        return;
+      }
+      
+      adminSettings.mapAddress = document.getElementById('mapAddress').value;
+      adminSettings.mapEmbedUrl = mapUrl;
+      adminSettings.startTime = document.getElementById('startTime').value;
+      adminSettings.endTime = document.getElementById('endTime').value;
+      adminSettings.radius = document.getElementById('radius').value;
+      
+      localStorage.setItem('attendanceAdminSettings', JSON.stringify(adminSettings));
+      
+      alert('Settings saved successfully!');
+    }
+    
+    // Add batch timing
+    function addBatchTiming() {
+      const batchStart = document.getElementById('batchStart').value;
+      const batchEnd = document.getElementById('batchEnd').value;
+      
+      if (!batchStart || !batchEnd) {
+        alert('Please enter both start and end times for the batch.');
+        return;
+      }
+      
+      // Convert 24h time to 12h format
+      const formatTime = (time) => {
+        const [hours, minutes] = time.split(':');
+        const h = parseInt(hours);
+        const period = h >= 12 ? 'PM' : 'AM';
+        const h12 = h % 12 || 12;
+        return `${h12}:${minutes} ${period}`;
+      };
+      
+      const batchTimingStr = `${formatTime(batchStart)} - ${formatTime(batchEnd)}`;
+      
+      // Add to the select list
+      const select = document.getElementById('batchTimingsList');
+      const option = document.createElement('option');
+      option.value = batchTimingStr;
+      option.textContent = batchTimingStr;
+      select.appendChild(option);
+      
+      // Clear inputs
+      document.getElementById('batchStart').value = '';
+      document.getElementById('batchEnd').value = '';
+    }
+
+    // Show delete confirmation section
+    function showDeleteConfirmation() {
+      document.getElementById('deleteConfirmSection').style.display = 'block';
+      document.getElementById('deletePassword').value = '';
+    }
+    
+    // Hide delete confirmation section
+    function hideDeleteConfirmation() {
+      document.getElementById('deleteConfirmSection').style.display = 'none';
+    }
+
+    // ✅ Render Attendance Table with Edit/Delete buttons
+    function renderAttendanceTable() {
+      const tbody = document.getElementById("attendanceBody");
+      tbody.innerHTML = "";
+
+      attendanceRecords.forEach((r, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="align-middle">${r.ecNo}</td>
+          <td class="align-middle">${r.studentName}</td>
+          <td class="align-middle">${r.gender}</td>
+          <td class="align-middle">${r.mobileNo}</td>
+          <td class="align-middle">${r.technicalStaff}</td>
+          <td class="align-middle">${r.coordinator}</td>
+          <td class="align-middle">${r.batchTiming}</td>
+          <td class="align-middle">${r.date}</td>
+          <td class="align-middle">${r.time}</td>
+          <td class="align-middle action-buttons">
+            <button onclick="editRecord(${index})" class="btn btn-sm btn-warning me-1">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button onclick="deleteRecord(${index})" class="btn btn-sm btn-danger">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Edit a specific record
+    function editRecord(index) {
+      const record = attendanceRecords[index];
+      
+      // Create a form for editing
+      const newECNo = prompt("Edit EC Number:", record.ecNo);
+      if (newECNo === null) return; // User cancelled
+      
+      const newName = prompt("Edit Student Name:", record.studentName);
+      if (newName === null) return;
+      
+      const newGender = prompt("Edit Gender:", record.gender);
+      if (newGender === null) return;
+      
+      const newMobile = prompt("Edit Mobile No:", record.mobileNo);
+      if (newMobile === null) return;
+      
+      const newTechStaff = prompt("Edit Technical Staff:", record.technicalStaff);
+      if (newTechStaff === null) return;
+      
+      const newCoordinator = prompt("Edit Coordinator:", record.coordinator);
+      if (newCoordinator === null) return;
+      
+      const newBatchTiming = prompt("Edit Batch Timing:", record.batchTiming);
+      if (newBatchTiming === null) return;
+      
+      // Update the record
+      attendanceRecords[index] = {
+        ...record,
+        ecNo: newECNo,
+        studentName: newName,
+        gender: newGender,
+        mobileNo: newMobile,
+        technicalStaff: newTechStaff,
+        coordinator: newCoordinator,
+        batchTiming: newBatchTiming
+      };
+      
+      // Save and refresh
+      localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
+      renderAttendanceTable();
+      alert("Record updated successfully!");
+    }
+
+    // Delete a specific record
+    function deleteRecord(index) {
+      if (confirm("Are you sure you want to delete this record?")) {
+        attendanceRecords.splice(index, 1);
+        localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
+        renderAttendanceTable();
+        alert("Record deleted successfully!");
+      }
+    }
+
+    // ✅ Admin Login
+    function adminLogin() {
+      const username = document.getElementById("adminUsername").value.trim();
+      const password = document.getElementById("adminPassword").value.trim();
+
+      if (username === "" || password === "") {
+        alert("⚠️ Please enter both Username and Password.");
+        return;
+      }
+
+      if (username !== "admin" || password !== "1234") {
+        alert("❌ Invalid username or password.");
+        return;
+      }
+
+      document.getElementById("loginSection").classList.add("d-none");
+      document.getElementById("adminSection").classList.remove("d-none");
+      renderAttendanceTable();
+      
+      // Load saved settings
+      loadAdminSettings();
+    }
+
+    // ✅ Export PDF
+    function exportToPDF() {
+      if (attendanceRecords.length === 0) {
+        alert("⚠️ No data to export.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text("Attendance Report", 14, 16);
+
+      const tableData = attendanceRecords.map(r => [
+        r.ecNo, r.studentName, r.gender, r.mobileNo, 
+        r.technicalStaff, r.coordinator, r.batchTiming, r.date, r.time
+      ]);
+      
+      doc.autoTable({
+        head: [["EC Number", "Name", "Gender", "Mobile", "Technical Staff", "Coordinator", "Batch Timing", "Date", "Time"]],
+        body: tableData,
+        theme: 'grid',
+        headStyles: { fillColor: [66, 139, 202] },
+        styles: { fontSize: 8 },
+        margin: { top: 20 }
+      });
+
+      doc.save("Attendance_Report.pdf");
+    }
+
+    // ✅ Export Excel (CSV)
+    function exportToExcel() {
+      if (attendanceRecords.length === 0) {
+        alert("⚠️ No data to export.");
+        return;
+      }
+
+      let csvContent = "data:text/csv;charset=utf-8,EC Number,Student Name,Gender,Mobile No,Technical Staff,Coordinator,Batch Timing,Date,Time\n";
+      attendanceRecords.forEach(r => {
+        csvContent += `${r.ecNo},${r.studentName},${r.gender},${r.mobileNo},${r.technicalStaff},${r.coordinator},${r.batchTiming},${r.date},${r.time}\n`;
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "Attendance_Report.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // ✅ Delete All with password confirmation
+    function deleteAllData() {
+      const password = document.getElementById('deletePassword').value.trim();
+      
+      if (password === "") {
+        alert("⚠️ Please enter your admin password to confirm deletion.");
+        return;
+      }
+      
+      if (password !== "1234") {
+        alert("❌ Incorrect admin password. Deletion cancelled.");
+        return;
+      }
+      
+      if (confirm("⚠️ Are you absolutely sure you want to delete all attendance records? This action cannot be undone.")) {
+        localStorage.removeItem('attendanceRecords');
+        localStorage.removeItem('attendanceAdminSettings');
+        attendanceRecords = [];
+        renderAttendanceTable();
+        alert("All attendance records have been deleted.");
+      }
+    }
+  </script>
+</body>
+</html>
